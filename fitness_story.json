@@ -1,0 +1,466 @@
+{
+  "title": "Road to 12% – Transformarea",
+  "startBlock": "intro.start",
+  "properties": [
+    {
+      "key": "bodyFat",
+      "hudLabel": "Body Fat %",
+      "min": 5,
+      "max": 30,
+      "initial": 17,
+      "visibleInHud": true,
+      "hudOrder": 1,
+      "onMinBlock": "ending.too_lean",
+      "onMaxBlock": "ending.gave_up_fat"
+    },
+    {
+      "key": "energy",
+      "hudLabel": "Energie",
+      "min": 0,
+      "max": 100,
+      "initial": 100,
+      "visibleInHud": true,
+      "hudOrder": 2,
+      "onMinBlock": "ending.exhausted"
+    },
+    {
+      "key": "motivation",
+      "hudLabel": "Motivatie",
+      "min": 0,
+      "max": 100,
+      "initial": 100,
+      "visibleInHud": true,
+      "hudOrder": 3,
+      "onMinBlock": "ending.gave_up_motivation"
+    },
+    {
+      "key": "money",
+      "hudLabel": "Bani (RON)",
+      "min": 0,
+      "max": 2000,
+      "initial": 1000,
+      "visibleInHud": true,
+      "hudOrder": 4
+    },
+    {
+      "key": "muscle",
+      "hudLabel": "Masa musc. (kg)",
+      "min": 50,
+      "max": 100,
+      "initial": 68,
+      "visibleInHud": true,
+      "hudOrder": 5
+    }
+  ],
+  "blocks": [
+    {
+      "id": "intro.start",
+      "text": "E luni dimineata. Te uiti in oglinda si iti masori body fat-ul: 17%. Obiectivul tau este sa ajungi la 12% fara sa-ti sacrifici masa musculara sau sanatatea. Ai un abonament la sala, bani pentru mancare de calitate si vointa. Cum incepi saptamana?",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Mergi la sala – antrenament de forta",
+          "targetBlock": "week1.after_gym",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": -0.3 },
+            { "type": "ADD", "property": "muscle", "value": 0.5 },
+            { "type": "ADD", "property": "energy", "value": -15 },
+            { "type": "ADD", "property": "motivation", "value": 5 },
+            { "type": "ADD", "property": "money", "value": -50 }
+          ]
+        },
+        {
+          "text": "Faci cardio in parc – 45 minute",
+          "targetBlock": "week1.after_cardio",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": -0.5 },
+            { "type": "ADD", "property": "energy", "value": -10 },
+            { "type": "ADD", "property": "motivation", "value": 3 }
+          ]
+        },
+        {
+          "text": "Stai acasa si te uiti pe TikTok",
+          "targetBlock": "week1.tiktok",
+          "effects": [
+            { "type": "ADD", "property": "motivation", "value": -15 },
+            { "type": "ADD", "property": "energy", "value": 5 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week1.after_gym",
+      "text": "Antrenamentul a fost intens! Ai lucrat pe picioare si spate. Transpirat si multumit, te intorci acasa. E ora 19:00 si foamea e reala. Ce mananci?",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Prepari piept de pui cu orez brun si legume",
+          "targetBlock": "week1.clean_eating",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": -0.2 },
+            { "type": "ADD", "property": "muscle", "value": 0.3 },
+            { "type": "ADD", "property": "energy", "value": 10 },
+            { "type": "ADD", "property": "money", "value": -30 }
+          ]
+        },
+        {
+          "text": "Comanzi pizza – ai muncit, meriti!",
+          "targetBlock": "week1.cheat_meal",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": 0.8 },
+            { "type": "ADD", "property": "energy", "value": 15 },
+            { "type": "ADD", "property": "motivation", "value": -5 },
+            { "type": "ADD", "property": "money", "value": -60 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week1.after_cardio",
+      "text": "30 de minute de alergat in parc – nu a fost usor, dar te-ai simtit liber. Acum trebuie sa iti refaci energia. Ai o invitatie de la prieteni la un gratar. Mergi?",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Mergi la gratar – mananci moderat si socializezi",
+          "targetBlock": "week1.social_balance",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": 0.3 },
+            { "type": "ADD", "property": "motivation", "value": 10 },
+            { "type": "ADD", "property": "energy", "value": 10 },
+            { "type": "ADD", "property": "money", "value": -40 }
+          ]
+        },
+        {
+          "text": "Refuzi si mananci acasa curat",
+          "targetBlock": "week1.clean_eating",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": -0.3 },
+            { "type": "ADD", "property": "motivation", "value": -5 },
+            { "type": "ADD", "property": "money", "value": -25 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week1.tiktok",
+      "text": "Ai petrecut seara pe TikTok urmarind fitness influenceri. Inspirant... dar cam atat. Acum e miezul noptii. Maine ai o decizie de luat.",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Te trezesti devreme si mergi la sala",
+          "targetBlock": "week1.after_gym",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": -0.2 },
+            { "type": "ADD", "property": "energy", "value": -20 },
+            { "type": "ADD", "property": "motivation", "value": 10 },
+            { "type": "ADD", "property": "money", "value": -50 }
+          ]
+        },
+        {
+          "text": "Dormi pana la 11 si iti refaci energia",
+          "targetBlock": "week1.rest_day",
+          "effects": [
+            { "type": "ADD", "property": "energy", "value": 25 },
+            { "type": "ADD", "property": "motivation", "value": 5 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week1.clean_eating",
+      "text": "Mancarea de calitate iti da energie si ajuta recuperarea. Simti ca esti pe drumul cel bun. E sfarsitul primei saptamani. Cum tratezi weekendul?",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Zi de odihna completa + somn 8 ore",
+          "targetBlock": "week1.rest_day",
+          "effects": [
+            { "type": "ADD", "property": "energy", "value": 25 },
+            { "type": "ADD", "property": "motivation", "value": 10 }
+          ]
+        },
+        {
+          "text": "Inoti – antrenament usor activ",
+          "targetBlock": "week2.start",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": -0.4 },
+            { "type": "ADD", "property": "energy", "value": -8 },
+            { "type": "ADD", "property": "motivation", "value": 8 },
+            { "type": "ADD", "property": "money", "value": -30 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week1.cheat_meal",
+      "text": "Pizza a fost delicioasa... dar vinovatia a urmat. Un cheat meal ocazional nu strica planul daca restul saptamanii e ok. Ce faci maine?",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Antrenament compensatoriu + dieta stricta",
+          "targetBlock": "week1.clean_eating",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": -0.5 },
+            { "type": "ADD", "property": "energy", "value": -20 },
+            { "type": "ADD", "property": "motivation", "value": 5 },
+            { "type": "ADD", "property": "money", "value": -50 }
+          ]
+        },
+        {
+          "text": "Revii la planul normal fara sa te stresezi",
+          "targetBlock": "week2.start",
+          "effects": [
+            { "type": "ADD", "property": "motivation", "value": 5 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week1.social_balance",
+      "text": "Gratarul a fost minunat. Ai mancat moderat, ai ras cu prietenii. Motivatia ta a crescut – viata nu inseamna doar deficit caloric!",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Continua cu planul in saptamana 2",
+          "targetBlock": "week2.start",
+          "effects": [
+            { "type": "ADD", "property": "motivation", "value": 5 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week1.rest_day",
+      "text": "Odihna e parte din proces. Muschii cresc cand te odihnesti, nu cand te antrenezi. Dormi 8 ore, te trezesti revitalizat.",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Intri in saptamana 2 cu energie maxima",
+          "targetBlock": "week2.start",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "week2.start",
+      "text": "Saptamana 2. Corpul tau se adapteaza. Un prieten iti recomanda un supliment de slabit miraculos care costa 500 RON. Ce faci?",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Refuzi – stii ca nu exista scurtaturi",
+          "targetBlock": "week2.discipline",
+          "effects": [
+            { "type": "ADD", "property": "motivation", "value": 5 }
+          ]
+        },
+        {
+          "text": "Cumperi suplimentul (500 RON)",
+          "targetBlock": "week2.supplement",
+          "condition": {
+            "type": "COMPARISON",
+            "property": "money",
+            "operator": ">=",
+            "value": 500
+          },
+          "effects": [
+            { "type": "ADD", "property": "money", "value": -500 },
+            { "type": "ADD", "property": "motivation", "value": -10 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week2.supplement",
+      "text": "Suplimentul nu a functionat. Ingredientul activ era cofeina si putin colorant. Ai pierdut 500 RON. Lectia e invatata: nu exista scurtaturi.",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Inapoi la munca, cu lectie invatata",
+          "targetBlock": "week2.discipline",
+          "effects": [
+            { "type": "ADD", "property": "motivation", "value": -5 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week2.discipline",
+      "text": "Saptamana 2 merge bine. Esti constant: sala de 3 ori, cardio de 2 ori, mancat curat. Dar simti un mic discomfort la genunchi dupa jogging. Ce faci?",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Te odihnesti 2 zile si aplici gheata",
+          "targetBlock": "week2.smart_rest",
+          "effects": [
+            { "type": "ADD", "property": "energy", "value": 20 },
+            { "type": "ADD", "property": "bodyFat", "value": 0.2 }
+          ]
+        },
+        {
+          "text": "Ignori durerea si continui antrenamentele",
+          "targetBlock": "week2.injury",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": -0.5 },
+            { "type": "ADD", "property": "energy", "value": -25 },
+            { "type": "ADD", "property": "motivation", "value": -15 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week2.smart_rest",
+      "text": "Decizie inteleapta! Doua zile de odihna activa – plimbari usoare, stretching. Genunchiul e bine. Acum esti in saptamana 3.",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Continua spre saptamana 3",
+          "targetBlock": "week3.start",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "week2.injury",
+      "text": "Genunchiul s-a agravat. Esti fortat sa stai 2 saptamani fara antrenamente. Ai invatat: corpul e cel mai de pret echipament al tau.",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Astepti recuperarea si reiei planul",
+          "targetBlock": "week3.start",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": 1.0 },
+            { "type": "ADD", "property": "motivation", "value": -10 },
+            { "type": "ADD", "property": "energy", "value": 30 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week3.start",
+      "text": "Saptamana 3. Te masori din nou: progres real! Ai nevoie de un plan alimentar mai precis. Mergi la nutritionist sau te descurci singur?",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Mergi la nutritionist (costa 300 RON)",
+          "targetBlock": "week3.nutritionist",
+          "condition": {
+            "type": "COMPARISON",
+            "property": "money",
+            "operator": ">=",
+            "value": 300
+          },
+          "effects": [
+            { "type": "ADD", "property": "money", "value": -300 },
+            { "type": "ADD", "property": "bodyFat", "value": -0.8 },
+            { "type": "ADD", "property": "muscle", "value": 0.5 },
+            { "type": "ADD", "property": "motivation", "value": 15 }
+          ]
+        },
+        {
+          "text": "Folosesti o aplicatie gratuita de tracking",
+          "targetBlock": "week3.self_track",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": -0.5 },
+            { "type": "ADD", "property": "motivation", "value": 8 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week3.nutritionist",
+      "text": "Nutritionistul iti face un plan personalizat: deficit 300 kcal/zi, proteine 2g/kg, ciclism caloric in weekend. Cu acest plan, progresul se accelereaza.",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Urmezi planul nutritionistului",
+          "targetBlock": "final.check",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": -1.5 },
+            { "type": "ADD", "property": "energy", "value": -10 },
+            { "type": "ADD", "property": "muscle", "value": 0.5 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week3.self_track",
+      "text": "Aplicatia te ajuta sa iti calculezi macronutrientii. Nu e perfect, dar e bine. Saptamana 3 trece cu progres constant.",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Continui cu antrenamentele si dieta",
+          "targetBlock": "final.check",
+          "effects": [
+            { "type": "ADD", "property": "bodyFat", "value": -1.0 },
+            { "type": "ADD", "property": "energy", "value": -8 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final.check",
+      "text": "E ziua evaluarii finale. Te uiti la cantar si la oglinda. Toate alegerile tale au dus la acest moment. Masoara body fat-ul...",
+      "isFinal": false,
+      "decisions": [
+        {
+          "text": "Succes! Ai ajuns la 12% sau mai putin!",
+          "targetBlock": "ending.success",
+          "condition": {
+            "type": "COMPARISON",
+            "property": "bodyFat",
+            "operator": "<=",
+            "value": 13
+          },
+          "effects": []
+        },
+        {
+          "text": "Mai ai de lucru, dar ai progresat",
+          "targetBlock": "ending.keep_going",
+          "condition": {
+            "type": "COMPARISON",
+            "property": "bodyFat",
+            "operator": ">",
+            "value": 13
+          },
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "ending.success",
+      "text": "FELICITARI! Ai atins obiectivul de 12% body fat! Masa musculara e intacta, energia e buna. Ai demonstrat ca disciplina constanta bate orice scurtatura!",
+      "isFinal": true,
+      "decisions": []
+    },
+    {
+      "id": "ending.keep_going",
+      "text": "Nu ai atins inca 12%, dar ai progresat semnificativ! Transformarea ia timp. Cu aceeasi determinare, in cateva saptamani vei fi acolo. Continua!",
+      "isFinal": true,
+      "decisions": []
+    },
+    {
+      "id": "ending.exhausted",
+      "text": "EPUIZARE TOTALA. Te-ai suprasolicitat fara sa te odihnesti suficient. Corpul tau a spus STOP. Esti fortat sa stai 3 saptamani. Lectie importanta: recuperarea e la fel de importanta ca antrenamentul.",
+      "isFinal": true,
+      "decisions": []
+    },
+    {
+      "id": "ending.gave_up_motivation",
+      "text": "ABANDON. Motivatia a scazut la zero. Fara un motiv clar, e imposibil sa continui. Data viitoare, scrie-ti motivul pe o hartie si tine-l vizibil. Poti oricand sa o iei de la capat!",
+      "isFinal": true,
+      "decisions": []
+    },
+    {
+      "id": "ending.gave_up_fat",
+      "text": "Body fat-ul a crescut prea mult. Combinatia de alegeri proaste a dus la regres. Nu e sfarsitul lumii – reseteaza si reincearca cu un plan mai bun.",
+      "isFinal": true,
+      "decisions": []
+    },
+    {
+      "id": "ending.too_lean",
+      "text": "ALERTA MEDICALA. Body fat-ul a scazut sub 5% – periculos de slab. Ai exagerat cu deficitul caloric. Consulta un medic si un nutritionist. Sanatatea e prioritatea #1.",
+      "isFinal": true,
+      "decisions": []
+    }
+  ]
+}
